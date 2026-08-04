@@ -735,28 +735,6 @@ docker compose up --build -d
 
 Use it only when you intentionally want a fresh seeded database.
 
----
-
-## Portfolio Description
-
-### English
-
-OrderFlow is a modular ASP.NET Core 8 order-fulfilment system with PostgreSQL, transactional inventory reservation, optimistic concurrency, role-based JWT authorization, payment and shipment workflows, audit logging and an Outbox worker. The project includes a bilingual role-aware UI, Docker Compose launchers and 45 automated tests (34 backend and 11 frontend), including real PostgreSQL concurrency, rollback and UI state-reconciliation scenarios.
-
-Suggested CV bullet:
-
-> Built a Dockerized ASP.NET Core 8 order-management system with PostgreSQL, Clean Architecture-style boundaries, concurrency-safe stock reservation, JWT/RBAC, an Outbox worker and 45 automated backend/frontend tests.
-
-### Polski
-
-OrderFlow to modułowy system obsługi zamówień w ASP.NET Core 8 i PostgreSQL, obejmujący transakcyjną rezerwację magazynową, optimistic concurrency, autoryzację JWT opartą na rolach, płatności, wysyłkę, audyt i wzorzec Outbox. Projekt zawiera dwujęzyczny interfejs zależny od roli, uruchamianie przez Docker Compose oraz 45 testów automatycznych (34 backendu i 11 frontendu), w tym testy współbieżności, rollbacku i synchronizacji stanu UI.
-
-Proponowany punkt do CV:
-
-> Zaprojektowałem i wdrożyłem konteneryzowany system zarządzania zamówieniami w ASP.NET Core 8 z PostgreSQL, podziałem warstwowym, bezpieczną współbieżnie rezerwacją stanów, JWT/RBAC, workerem Outbox i 45 testami backendu oraz frontendu.
-
----
-
 ## Roadmap
 
 Potential next improvements:
