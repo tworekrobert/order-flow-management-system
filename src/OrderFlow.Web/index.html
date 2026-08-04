@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>order-flow-management-system</title>
+  <link rel="preload" href="assets/fonts/jersey-10-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/jersey-10-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=2.2.0" />
+</head>
+<body>
+  <div class="classic-desktop">
+    <header class="menu-bar" id="top">
+      <strong class="product-name">order-flow-management-system</strong>
+      <div class="desktop-controls">
+        <span class="desktop-help" data-i18n="windowHelp">Drag windows by the striped title bar</span>
+        <button id="resetWindowLayout" type="button" data-i18n="resetWindowLayout">Reset windows</button>
+      </div>
+    </header>
+
+    <main class="desktop-grid">
+      <section class="classic-window login-window" id="demo">
+        <div class="window-titlebar">
+          <button class="window-control" type="button" aria-label="Collapse window"></button>
+          <strong data-i18n="accessManagerTitle">Access Manager</strong>
+          <span class="title-stripes" aria-hidden="true"></span>
+        </div>
+        <div class="window-body">
+          <div class="session-card">
+            <div class="session-card-header">
+              <span data-i18n="session">Session</span>
+              <div class="session-actions">
+                <button id="languageToggle" type="button" aria-label="Change language">PL</button>
+                <button id="logoutButton" type="button" data-i18n="logout" hidden>Log out</button>
+              </div>
+            </div>
+            <strong id="currentUser" data-i18n="notLoggedIn">Not logged in</strong>
+          </div>
+
+          <div class="classic-button-grid" aria-label="Demo roles">
+            <button data-demo="customer@orderflow.local" data-i18n="customer">Customer</button>
+            <button data-demo="warehouse@orderflow.local" data-i18n="warehouse">Warehouse</button>
+            <button data-demo="manager@orderflow.local" data-i18n="manager">Manager</button>
+            <button data-demo="admin@orderflow.local" data-i18n="admin">Admin</button>
+          </div>
+
+          <label>
+            <span data-i18n="email">Email</span>
+            <input id="email" value="customer@orderflow.local" autocomplete="username" />
+          </label>
+          <label>
+            <span data-i18n="password">Password</span>
+            <input id="password" type="password" value="Pass123!" autocomplete="current-password" />
+          </label>
+          <button id="loginButton" class="default-button" data-i18n="login">Log in</button>
+
+          <details class="registration-panel">
+            <summary data-i18n="createCustomerAccount">Create customer account</summary>
+            <div class="registration-fields">
+              <label>
+                <span data-i18n="email">Email</span>
+                <input id="registerEmail" type="email" autocomplete="email" />
+              </label>
+              <label>
+                <span data-i18n="password">Password</span>
+                <input id="registerPassword" type="password" minlength="8" autocomplete="new-password" />
+              </label>
+              <label>
+                <span data-i18n="firstName">First name</span>
+                <input id="registerFirstName" autocomplete="given-name" />
+              </label>
+              <label>
+                <span data-i18n="lastName">Last name</span>
+                <input id="registerLastName" autocomplete="family-name" />
+              </label>
+              <button id="registerButton" type="button" data-i18n="register">Register</button>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="classic-window main-window" id="dispatchPanel">
+        <div class="window-titlebar">
+          <button class="window-control" type="button" aria-label="Collapse window"></button>
+          <strong data-i18n="dashboardTitle">Order dispatch board</strong>
+          <span class="title-stripes" aria-hidden="true"></span>
+        </div>
+        <div class="window-body intro-body">
+          <div>
+            <span class="classic-caption" data-i18n="heroKicker">OrderFlow control room</span>
+            <h1 data-i18n="dashboardTitle">Order dispatch board</h1>
+            <p data-i18n="dashboardSubtitle">A practical operations screen for catalog lookup, stock reservation, payment simulation, warehouse handoff and reports.</p>
+          </div>
+
+          <aside class="stage-panel">
+            <span data-i18n="currentStage">Current stage</span>
+            <strong id="stageLabel" data-i18n="stageCatalog">Catalog</strong>
+            <p data-i18n="stageHint">The interface follows your actual demo progress.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="classic-window status-window" id="statusPanel">
+        <div class="window-titlebar">
+          <button class="window-control" type="button" aria-label="Collapse window"></button>
+          <strong data-i18n="systemStatusTitle">System Status</strong>
+          <span class="title-stripes" aria-hidden="true"></span>
+        </div>
+        <div class="window-body status-grid">
+          <article>
+            <span data-i18n="apiCardTitle">Backend</span>
+            <strong id="apiStatus" data-i18n="checkingApi">Checking API...</strong>
+          </article>
+          <article>
+            <span data-i18n="productsCardTitle">Catalog</span>
+            <strong><span id="productCount">—</span> SKU</strong>
+          </article>
+          <article>
+            <span data-i18n="cartCardTitle">Cart</span>
+            <strong><span id="cartItemCount">0</span> / <span id="cartTotalValue">0.00 PLN</span></strong>
+          </article>
+          <article>
+            <span data-i18n="lastOrderCardTitle">Last order</span>
+            <strong id="lastOrderStatus">—</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="classic-window flow-window" id="flowPanel">
+        <div class="window-titlebar">
+          <button class="window-control" type="button" aria-label="Collapse window"></button>
+          <strong data-i18n="stageMapTitle">One order, five concrete states</strong>
+          <span class="title-stripes" aria-hidden="true"></span>
+        </div>
+        <div class="window-body">
+          <p class="window-note" data-i18n="stageMapText">Each step matches a backend operation and the active state changes while you move through the demo.</p>
+          <div class="stage-track">
+            <article class="stage-node active" data-stage="catalog">
+              <span>01</span>
+              <strong data-i18n="stageCatalog">Catalog</strong>
+              <small data-i18n="stageCatalogText">Choose products.</small>
+            </article>
+            <article class="stage-node" data-stage="cart">
+              <span>02</span>
+              <strong data-i18n="stageCart">Cart</strong>
+              <small data-i18n="stageCartText">Prepare order lines.</small>
+            </article>
+            <article class="stage-node" data-stage="payment">
+              <span>03</span>
+              <strong data-i18n="stagePayment">Payment</strong>
+              <small data-i18n="stagePaymentText">Reserve stock and confirm payment.</small>
+            </article>
+            <article class="stage-node" data-stage="warehouse">
+              <span>04</span>
+              <strong data-i18n="stageWarehouse">Warehouse</strong>
+              <small data-i18n="stageWarehouseText">Process, ship and complete.</small>
+            </article>
+            <article class="stage-node" data-stage="reports">
+              <span>05</span>
+              <strong data-i18n="stageReports">Reports</strong>
+              <small data-i18n="stageReportsText">Read operational metrics.</small>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="classic-window catalog-window" id="catalog">
+        <div class="window-titlebar">
+          <button class="window-control" type="button" aria-label="Collapse window"></button>
+          <strong data-i18n="catalogTitle">Product catalog</strong>
+          <span class="title-stripes" aria-hidden="true"></span>
+        </div>
+        <div class="window-body">
+          <div class="finder-toolbar">
+            <div class="search-field">
+              <span>⌕</span>
+              <input id="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search by name or SKU" />
+            </div>
+            <select id="sortBy" aria-label="Sort products">
+              <option value="name" data-i18n="sortName">Name</option>
+              <option value="sku">SKU</option>
+              <option value="category" data-i18n="sortCategory">Category</option>
+            </select>
+            <button id="loadProductsButton" data-i18n="loadProducts">Load</button>
+          </div>
+          <p class="window-note" data-i18n="catalogSubtitle">Search products, add items to the cart and create an order.</p>
+          <div id="products" class="product-grid list"></div>
+        </div>
+      </section>
+
+      <section class="classic-window checkout-window" id="checkout" data-roles="Customer">
+        <div class="window-titlebar">
+          <button class="window-control" type="button" aria-label="Collapse window"></button>
+          <strong data-i18n="cartTitle">Cart and payment</strong>
+          <span class="title-stripes" aria-hidden="true"></span>
+        </div>
+        <div class="window-body">
+          <div class="cart-summary">
+            <span data-i18n="cartSummaryTitle">Prepared basket</span>
+            <strong><span id="cartLineCount">0</span> <span data-i18n="items">items</span></strong>
+          </div>
+          <div id="cart" class="list muted" data-i18n="emptyCart">Cart is empty.</div>
+          <div class="classic-actions">
+            <button id="createOrderButton" class="default-button" data-i18n="createOrder">Create order</button>
+            <button id="payButton" data-i18n="simulatePayment">Simulate payment</button>
+          </div>
+          <div id="lastOrder" class="result"></div>
+        </div>
+      </section>
+
+      <section class="classic-window warehouse-window" id="warehouse" data-roles="WarehouseEmployee,Administrator">
+        <div class="window-titlebar">
+          <button class="window-control" type="button" aria-label="Collapse window"></button>
+          <strong data-i18n="warehouseTitle">Warehouse queue</strong>
+          <span class="title-stripes" aria-hidden="true"></span>
+        </div>
+        <div class="window-body">
+          <p class="window-note" data-i18n="warehouseSubtitle">Log in as WarehouseEmployee to process, ship and complete orders.</p>
+          <div class="finder-toolbar compact">
+            <select id="warehouseStatus">
+              <option value="Paid" data-i18n="statusPaid">Paid</option>
+              <option value="Processing" data-i18n="statusProcessing">Processing</option>
+              <option value="Shipped" data-i18n="statusShipped">Shipped</option>
+            </select>
+            <button id="loadWarehouseButton" data-i18n="loadQueue">Load queue</button>
+          </div>
+          <div id="warehouseOrders" class="list muted" data-i18n="queueEmpty">Queue is empty.</div>
+        </div>
+      </section>
+
+      <section class="classic-window history-window" id="historyPanel">
+        <div class="window-titlebar">
+          <button class="window-control" type="button" aria-label="Collapse window"></button>
+          <strong data-i18n="historyTitle">Order history</strong>
+          <span class="title-stripes" aria-hidden="true"></span>
+        </div>
+        <div class="window-body">
+          <p class="window-note" data-i18n="historySubtitle">Review orders and open the exact status timeline recorded by the backend.</p>
+          <button id="loadHistoryButton" class="full-width-button" data-i18n="loadHistory">Load history</button>
+          <div id="orderHistory" class="list muted" data-i18n="historyEmpty">No order history loaded.</div>
+        </div>
+      </section>
+
+      <section class="classic-window reports-window" id="reportsPanel" data-roles="Manager,Administrator">
+        <div class="window-titlebar">
+          <button class="window-control" type="button" aria-label="Collapse window"></button>
+          <strong data-i18n="reportsTitle">Operational reports</strong>
+          <span class="title-stripes" aria-hidden="true"></span>
+        </div>
+        <div class="window-body">
+          <p class="window-note" data-i18n="reportsSubtitle">Log in as Manager or Administrator to view sales, statuses, top products and fulfilment time.</p>
+          <button id="loadReportsButton" data-i18n="loadReports">Load reports</button>
+          <div id="reports" class="reports muted" data-i18n="reportsEmpty">Reports will appear here after loading real backend data.</div>
+        </div>
+      </section>
+
+      <section class="classic-window admin-window" id="adminPanel" data-roles="Administrator">
+        <div class="window-titlebar">
+          <button class="window-control" type="button" aria-label="Collapse window"></button>
+          <strong data-i18n="adminToolsTitle">Catalog administration</strong>
+          <span class="title-stripes" aria-hidden="true"></span>
+        </div>
+        <div class="window-body admin-body">
+          <form id="productForm" class="admin-form">
+            <input id="productId" type="hidden" />
+            <label>
+              <span>SKU</span>
+              <input id="productSku" required maxlength="64" />
+            </label>
+            <label>
+              <span data-i18n="productName">Product name</span>
+              <input id="productName" required maxlength="256" />
+            </label>
+            <label>
+              <span data-i18n="category">Category</span>
+              <input id="productCategory" required maxlength="128" />
+            </label>
+            <label>
+              <span data-i18n="price">Price</span>
+              <input id="productPrice" required type="number" min="0" step="0.01" />
+            </label>
+            <label class="wide-field">
+              <span data-i18n="description">Description</span>
+              <textarea id="productDescription" maxlength="2048"></textarea>
+            </label>
+            <label class="create-only-field">
+              <span data-i18n="warehouse">Warehouse</span>
+              <select id="productWarehouse" required></select>
+            </label>
+            <label class="create-only-field">
+              <span data-i18n="initialStock">Initial stock</span>
+              <input id="productInitialStock" type="number" min="0" value="0" />
+            </label>
+            <div class="classic-actions wide-field">
+              <button id="saveProductButton" class="default-button" type="submit" data-i18n="createProduct">Create product</button>
+              <button id="cancelProductEditButton" type="button" data-i18n="cancelEdit" hidden>Cancel edit</button>
+            </div>
+          </form>
+
+          <div class="admin-divider" role="presentation"></div>
+
+          <div class="finder-toolbar compact">
+            <select id="stockWarehouse" aria-label="Warehouse"></select>
+            <button id="loadStockButton" type="button" data-i18n="loadStock">Load stock</button>
+          </div>
+          <div id="adminStock" class="list muted" data-i18n="stockEmpty">Select a warehouse to manage its stock.</div>
+
+          <div class="admin-divider" role="presentation"></div>
+
+          <button id="loadAuditButton" type="button" class="full-width-button" data-i18n="loadAudit">Load audit log</button>
+          <div id="auditLog" class="list muted" data-i18n="auditEmpty">Audit entries will appear here.</div>
+        </div>
+      </section>
+    </main>
+
+    <section id="messages" class="messages" aria-live="polite"></section>
+  </div>
+
+  <script src="window-manager-core.js?v=2.2.0"></script>
+  <script src="window-manager.js?v=2.2.0"></script>
+  <script src="app-core.js?v=2.2.0"></script>
+  <script src="app.js?v=2.2.0"></script>
+</body>
+</html>
