@@ -71,12 +71,6 @@ The warehouse workspace filters orders by their real status and exposes only the
 
 </details>
 
-## Author
-
-- Robert Tworek
-
----
-
 ## What The Project Shows
 
 This repository is designed as a CV-ready backend project: it is intentionally built around workflow, transactions and consistency rules instead of isolated CRUD endpoints.
@@ -745,3 +739,7 @@ Potential next improvements:
 - OpenTelemetry traces, metrics and structured dashboards;
 - downloadable CSV reports and date-range UI controls;
 - contract tests generated from OpenAPI.
+
+## Author
+
+- Robert Tworek
