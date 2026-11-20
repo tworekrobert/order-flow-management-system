@@ -1,0 +1,37 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet restore OrderFlow.sln
+      - run: dotnet build OrderFlow.sln --no-restore -c Release
+      - name: Unit tests
+        run: dotnet test tests/OrderFlow.UnitTests --no-build -c Release
+      - name: Integration tests (Testcontainers PostgreSQL)
+        run: dotnet test tests/OrderFlow.IntegrationTests --no-build -c Release
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/OrderFlow.WebTests/*.test.js
+
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env && docker compose config --quiet
