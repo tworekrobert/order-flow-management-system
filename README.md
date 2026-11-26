@@ -4,7 +4,7 @@
 
 **Order, inventory, payment and warehouse workflow system for an e-commerce fulfilment process.**
 
-A portfolio-oriented **ASP.NET Core 8 / PostgreSQL** project focused on workflow, consistency and authorization rather than isolated CRUD. It combines a layered backend, transactional inventory, an Outbox worker, PostgreSQL integration tests and a bilingual role-aware demo interface.
+An **ASP.NET Core 8 / PostgreSQL** project focused on workflow, consistency and authorization rather than isolated CRUD. It combines a layered backend, transactional inventory, an Outbox worker, PostgreSQL integration tests and a bilingual role-aware demo interface.
 
 <br />
 
@@ -34,7 +34,7 @@ A portfolio-oriented **ASP.NET Core 8 / PostgreSQL** project focused on workflow
 
 <table>
   <tr>
-    <td><strong>Context</strong><br />Portfolio project for C#/.NET backend and full-stack recruitment processes.</td>
+    <td><strong>Context</strong><br />Personal project: an e-commerce fulfilment flow from order to shipment.</td>
     <td><strong>Backend</strong><br />ASP.NET Core 8 Web API with controllers, Swagger, JWT auth and centralized ProblemDetails error handling.</td>
     <td><strong>Database</strong><br />PostgreSQL 16 with EF Core migrations, constraints, indexes and optimistic concurrency via <code>xmin</code>.</td>
     <td><strong>Demo UI</strong><br />Responsive classic Mac OS-inspired workspace with movable, stackable and collapsible windows, local Jersey 10 font, English/Polish language switch and full order flow.</td>
@@ -73,7 +73,7 @@ The warehouse workspace filters orders by their real status and exposes only the
 
 ## What The Project Shows
 
-This repository is designed as a CV-ready backend project: it is intentionally built around workflow, transactions and consistency rules instead of isolated CRUD endpoints.
+The project is built around workflow, transactions and consistency rules instead of isolated CRUD endpoints.
 
 <table>
   <tr>
@@ -395,7 +395,7 @@ The script will:
 - build and start PostgreSQL, API, Worker and Web UI;
 - print Web UI, Swagger URL and demo accounts.
 
-`.env.example` contains local demo values, including `JWT_SECRET`. Keep them for portfolio/local review, but replace `JWT_SECRET` before using the project outside local development.
+`.env.example` contains local demo values, including `JWT_SECRET`. Keep them for local runs, but replace `JWT_SECRET` before using the project outside local development.
 
 For a comfortable local review, Compose sets the demo JWT lifetime to eight hours through `JWT_EXPIRY_MINUTES=480`. The production-oriented application default remains shorter and the UI handles an expired token by clearing the invalid session, keeping the public history window available and returning focus to the access panel.
 
