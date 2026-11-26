@@ -205,7 +205,7 @@ flowchart LR
 | `src/OrderFlow.Infrastructure` | EF Core DbContext, entity mappings, migrations, seed data, JWT and current-user services |
 | `src/OrderFlow.Api` | Controllers, Swagger, CORS, rate limiting, auth policies and exception middleware |
 | `src/OrderFlow.Worker` | Background service for Outbox polling and message processing |
-| `src/OrderFlow.Web` | Lightweight bilingual web UI for demonstrating the backend flow |
+| `src/OrderFlow.Web` | Lightweight bilingual web UI for the backend flow |
 | `tests/OrderFlow.UnitTests` | Fast domain tests |
 | `tests/OrderFlow.IntegrationTests` | API tests against real disposable PostgreSQL containers |
 | `tests/OrderFlow.WebTests` | Dependency-free tests for window geometry, z-order, role guards and order-history reconciliation |
@@ -665,7 +665,7 @@ Important consistency mechanisms:
 | Order items retain `StockItemId` and unit price | Cancellation/refund returns stock to the exact warehouse row, while historic totals remain stable after price changes. |
 | Product and initial stock share one API write | The administrator form cannot leave a half-created catalogue entry if stock validation fails. |
 | Outbox rows share the business transaction | A committed business change cannot lose its corresponding background message. |
-| Static HTML/CSS/JavaScript frontend | The repository starts without Node/npm while still demonstrating every required role and workflow. |
+| Static HTML/CSS/JavaScript frontend | Runs without Node/npm and still covers every role and workflow. |
 | In-flow windows moved with bounded CSS transforms | Desktop windows can overlap like an OS while their original grid positions still provide a stable reset and responsive fallback. |
 | Pointer drag only above `900 px` | Mouse interaction stays expressive on desktop without compromising touch scrolling or the single-column mobile layout. |
 | Native disclosure buttons for collapse | Keyboard behavior and assistive-technology state are provided without recreating button semantics in custom JavaScript. |
@@ -682,7 +682,7 @@ The difficult parts of the implementation are covered by regression tests: concu
 - the default Outbox dispatcher logs delivered events and is an extension point for email, invoices or messaging;
 - the polling worker is designed for one local worker instance; a multi-replica deployment would need row leasing or distributed locking;
 - seeded credentials and `.env.example` values are for local review only;
-- the web UI is a demonstrator for backend capabilities, not a production storefront.
+- the web UI exists to drive the backend, it is not a production storefront.
 
 ---
 
