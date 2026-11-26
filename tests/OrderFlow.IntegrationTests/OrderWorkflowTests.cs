@@ -12,17 +12,17 @@ using Xunit;
 
 namespace OrderFlow.IntegrationTests;
 
-public class PortfolioReadinessTests : IClassFixture<CustomWebApplicationFactory>
+public class OrderWorkflowTests : IClassFixture<CustomWebApplicationFactory>
 {
     private readonly CustomWebApplicationFactory _factory;
 
-    public PortfolioReadinessTests(CustomWebApplicationFactory factory) => _factory = factory;
+    public OrderWorkflowTests(CustomWebApplicationFactory factory) => _factory = factory;
 
     [Fact]
     public async Task Registration_Creates_Authenticated_Customer_Profile()
     {
         var client = _factory.CreateClient();
-        var email = $"PORTFOLIO-{Guid.NewGuid():N}@example.com";
+        var email = $"NEW-Customer-{Guid.NewGuid():N}@example.com";
 
         var response = await client.PostAsJsonAsync("/api/auth/register", new
         {
