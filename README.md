@@ -615,6 +615,7 @@ OrderFlow/
 |-- .env.example
 |-- global.json
 |-- .github/workflows/ci.yml
+|-- LICENSE
 |-- OrderFlow.sln
 ```
 
@@ -739,3 +740,7 @@ Potential next improvements:
 - OpenTelemetry traces, metrics and structured dashboards;
 - downloadable CSV reports and date-range UI controls;
 - contract tests generated from OpenAPI.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
