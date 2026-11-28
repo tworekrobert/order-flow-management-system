@@ -12,7 +12,7 @@ An **ASP.NET Core 8 / PostgreSQL** project focused on workflow, consistency and 
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4C1D95?style=for-the-badge&logo=postgresql&logoColor=white)
 ![Entity Framework Core](https://img.shields.io/badge/EF_Core-8-7C3AED?style=for-the-badge)
 ![Docker](https://img.shields.io/badge/Docker-Compose-5B21B6?style=for-the-badge&logo=docker&logoColor=white)
-![Automated tests](https://img.shields.io/badge/Tests-45_automated-8B5CF6?style=for-the-badge)
+[![ci](https://img.shields.io/github/actions/workflow/status/tworekrobert/order-flow-management-system/ci.yml?branch=main&style=for-the-badge&label=tests)](https://github.com/tworekrobert/order-flow-management-system/actions/workflows/ci.yml)
 ![MediatR](https://img.shields.io/badge/MediatR-CQRS-4C1D95?style=for-the-badge)
 ![Web UI](https://img.shields.io/badge/Web_UI-PL%2FEN-6D28D9?style=for-the-badge)
 
