@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 COPY Directory.Packages.props ./
@@ -11,7 +11,7 @@ RUN dotnet restore src/OrderFlow.Worker/OrderFlow.Worker.csproj
 COPY src/ src/
 RUN dotnet publish src/OrderFlow.Worker/OrderFlow.Worker.csproj -c Release -o /app --no-restore
 
-FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
 COPY --from=build /app .
 ENTRYPOINT ["dotnet", "OrderFlow.Worker.dll"]
