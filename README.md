@@ -4,7 +4,7 @@
 
 **Order, inventory, payment and warehouse workflow system for an e-commerce fulfilment process.**
 
-An **ASP.NET Core 8 / PostgreSQL** project focused on workflow, consistency and authorization rather than isolated CRUD. It combines a layered backend, transactional inventory, an Outbox worker, PostgreSQL integration tests and a bilingual role-aware demo interface.
+An **ASP.NET Core 10 / PostgreSQL** project focused on workflow, consistency and authorization rather than isolated CRUD. It combines a layered backend, transactional inventory, an Outbox worker, PostgreSQL integration tests and a bilingual role-aware demo interface.
 
 <br />
 
@@ -35,7 +35,7 @@ An **ASP.NET Core 8 / PostgreSQL** project focused on workflow, consistency and 
 <table>
   <tr>
     <td><strong>Context</strong><br />Personal project: an e-commerce fulfilment flow from order to shipment.</td>
-    <td><strong>Backend</strong><br />ASP.NET Core 8 Web API with controllers, Swagger, JWT auth and centralized ProblemDetails error handling.</td>
+    <td><strong>Backend</strong><br />ASP.NET Core 10 Web API with controllers, Swagger, JWT auth and centralized ProblemDetails error handling.</td>
     <td><strong>Database</strong><br />PostgreSQL 16 with EF Core migrations, constraints, indexes and optimistic concurrency via <code>xmin</code>.</td>
     <td><strong>Demo UI</strong><br />Responsive classic Mac OS-inspired workspace with movable, stackable and collapsible windows, local Jersey 10 font, English/Polish language switch and full order flow.</td>
   </tr>
@@ -126,7 +126,7 @@ The project is built around workflow, transactions and consistency rules instead
 <table>
   <tr>
     <td><strong>Backend</strong></td>
-    <td>ASP.NET Core 8, C#, controllers, Swagger / OpenAPI, Serilog</td>
+    <td>ASP.NET Core 10, C#, controllers, Swagger / OpenAPI, Serilog</td>
   </tr>
   <tr>
     <td><strong>Application Layer</strong></td>
@@ -344,7 +344,7 @@ The Docker setup also allows the UI to be opened through `http://127.0.0.1:5173`
 
 - Docker Desktop installed and running;
 - Git or a downloaded project folder;
-- optional: .NET 8 SDK if you want to run backend tests directly on the host;
+- optional: .NET 10 SDK if you want to run backend tests directly on the host;
 - optional: Node.js 20+ for the dependency-free frontend tests (not required to run the application).
 
 If your terminal prints:
@@ -542,7 +542,7 @@ The project contains:
 - atomic administrator product and initial-stock creation;
 - Outbox processed-once, retry and dead-letter behavior.
 
-Run tests locally with .NET 8 SDK and Docker running:
+Run tests locally with .NET 10 SDK and Docker running:
 
 ```bash
 dotnet test
@@ -566,12 +566,12 @@ Window interaction: drag, active z-order, collapse/expand and layout reset passe
 Browser console:    0 errors after desktop and mobile interaction tests
 ```
 
-If your machine only has a newer .NET SDK installed, the Docker application still runs normally because Compose uses .NET 8 images. For host-side `dotnet test`, install the .NET 8 SDK or run the checks through Docker/CI.
+If your machine only has a newer .NET SDK installed, the Docker application still runs normally because Compose uses .NET 10 images. For host-side `dotnet test`, install the .NET 10 SDK or run the checks through Docker/CI.
 
 Unit tests through Docker:
 
 ```bash
-docker run --rm -v "$PWD:/src" -w /src mcr.microsoft.com/dotnet/sdk:8.0 \
+docker run --rm -v "$PWD:/src" -w /src mcr.microsoft.com/dotnet/sdk:10.0 \
   dotnet test tests/OrderFlow.UnitTests/OrderFlow.UnitTests.csproj -c Release
 ```
 
@@ -584,7 +584,7 @@ docker run --rm \
   -w /src \
   -e TESTCONTAINERS_RYUK_DISABLED=true \
   -e TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal \
-  mcr.microsoft.com/dotnet/sdk:8.0 \
+  mcr.microsoft.com/dotnet/sdk:10.0 \
   dotnet test tests/OrderFlow.IntegrationTests/OrderFlow.IntegrationTests.csproj -c Release
 ```
 

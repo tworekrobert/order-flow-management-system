@@ -13,3 +13,6 @@ builder.Services.AddHostedService<OutboxProcessingService>();
 
 var host = builder.Build();
 host.Run();
+
+// .NET 10 makes Program public by default, which clashes with the API's in the integration tests.
+internal partial class Program { }
