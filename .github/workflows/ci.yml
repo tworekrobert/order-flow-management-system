@@ -2,7 +2,7 @@ name: ci
 
 on:
   push:
-    branches: [main]
+    branches: [main, chore/net10-try2]
   pull_request:
     branches: [main]
 
@@ -16,6 +16,7 @@ jobs:
           dotnet-version: 10.0.x
       - run: dotnet restore OrderFlow.sln
       - run: dotnet build OrderFlow.sln --no-restore -c Release
+      - run: dotnet list OrderFlow.sln package --vulnerable --include-transitive
       - name: Unit tests
         run: dotnet test tests/OrderFlow.UnitTests --no-build -c Release
       - name: Integration tests (Testcontainers PostgreSQL)
@@ -35,3 +36,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: cp .env.example .env && docker compose config --quiet
+
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp .env.example .env && docker compose up --build -d --wait --wait-timeout 300
+      - run: |
+          set -e
+          docker compose ps
+          curl -fsS http://localhost:8080/health/ready; echo
+          curl -fsS http://localhost:5173/ | head -5
+          curl -fsS http://localhost:8080/swagger/v1/swagger.json -o s.json
+          jq '{openapi, paths: (.paths|length), security, schemes: .components.securitySchemes}' s.json
+          curl -fsS -o /dev/null -w 'swagger ui %{http_code}\n' http://localhost:8080/swagger/index.html
+          docker compose exec -T api dotnet --list-runtimes
+      - if: always()
+        run: docker compose logs api worker | tail -80
